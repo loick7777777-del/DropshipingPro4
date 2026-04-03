@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DROPSHIPPING PRO - Connexion</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #000; color: #fff; padding: 20px; text-align: center; }
+        .container { max-width: 400px; margin: 50px auto; }
+        input { padding: 10px; font-size: 18px; margin: 10px; width: 220px; display: block; margin-left: auto; margin-right: auto; }
+        button { padding: 10px 20px; font-size: 18px; background: #00ffff; color: #000; border: none; cursor: pointer; margin: 10px; }
+        .error { color: #ff6666; margin: 10px; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="page-login-standalone">
+    <div class="container">
+        <h1>DROPSHIPPING PRO</h1>
+        <p>Formation Complète en Ligne</p>
+        <input type="text" id="user-name" placeholder="Votre prénom et nom" autocomplete="name">
+        <input type="password" id="access-code" placeholder="Code d'accès (4 chiffres)" maxlength="4" inputmode="numeric" autocomplete="one-time-code">
+        <button id="access-btn" type="button">Accéder à la formation</button>
+        <div id="error-msg" class="error hidden"><span id="error-msg-text"></span></div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="codes-valid.js"></script>
+    <script src="auth-core.js"></script>
+    <script>
+        window.onload = function () {
+            var btn = document.getElementById('access-btn');
+            var accessCode = document.getElementById('access-code');
+            var userName = document.getElementById('user-name');
+            function go() {
+                tryLogin(userName.value, accessCode.value);
+            }
+            btn.onclick = go;
+            accessCode.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); go(); }
+            });
+            userName.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); accessCode.focus(); }
+            });
+        };
+    </script>
+</body>
+</html>

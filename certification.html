@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropshipping Pro - Certification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="nav" class="nav">
+        <div class="nav-content">
+            <div class="nav-logo">DROPSHIPPING PRO</div>
+            <div class="nav-info">
+                <span id="nav-progress">Niveau 0/10 — 0%</span>
+                <span id="nav-streak">🔥 0 jours</span>
+            </div>
+            <button id="logout-btn" class="btn-logout">Déconnexion</button>
+        </div>
+    </nav>
+
+    <!-- Certification -->
+    <div id="certification-page" class="page active">
+        <div class="certification-container">
+            <h1 class="certification-title">Félicitations !</h1>
+            <p class="certification-text">Vous avez complété les 10 niveaux de la Formation Dropshipping Pro.</p>
+            <div class="certification-form">
+                <input type="text" id="cert-name" placeholder="Votre prénom et nom">
+                <button id="generate-cert-btn" class="btn-generate">Générer mon certificat</button>
+            </div>
+            <div id="certificate" class="certificate hidden">
+                <div class="cert-header">
+                    <h2>CERTIFICAT DE RÉUSSITE</h2>
+                </div>
+                <div class="cert-body">
+                    <p>Ce certificat atteste que</p>
+                    <h3 id="cert-name-display"></h3>
+                    <p>a complété avec succès les 10 niveaux de la</p>
+                    <h4>Formation Dropshipping Pro</h4>
+                    <p>Date : <span id="cert-date"></span></p>
+                </div>
+                <button id="print-cert-btn" class="btn-print">Imprimer / Télécharger en PDF</button>
+                <button id="back-dashboard-btn" class="btn-back">Retour au Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <p>Dropshipping Pro Formation © 2024</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="codes-valid.js"></script>
+    <script src="auth-core.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropshipping Pro - Connexion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-login-standalone">
+    <!-- Arrière-plan animé -->
+    <div class="animated-bg">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+    </div>
+
+    <!-- Page de Connexion -->
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <div class="logo-glow"></div>
+            <h1 class="login-logo" data-aos="fade-down">DROPSHIPPING PRO</h1>
+            <p class="login-subtitle" data-aos="fade-up">Formation Complète en Ligne</p>
+
+            <div class="login-form" data-aos="fade-up" data-aos-delay="200">
+                <div class="input-wrapper">
+                    <input type="text" id="user-name" placeholder="Votre prénom et nom" autocomplete="name">
+                    <div class="input-focus-border"></div>
+                </div>
+                <div class="input-wrapper">
+                    <input type="password" id="access-code" placeholder="Code d'accès (4 chiffres)" maxlength="4" inputmode="numeric" autocomplete="one-time-code">
+                    <div class="input-focus-border"></div>
+                </div>
+                <button id="access-btn" class="btn-access">
+                    <span>Accéder à la formation</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="error-msg" class="error-msg hidden">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="error-msg-text"></span>
+                </div>
+            </div>
+
+            <!-- Section Paiement -->
+            <div style="margin-top:40px;text-align:center;padding:20px;background:rgba(0,10,25,0.8);border-radius:20px;border:1px solid rgba(0,255,255,0.2);">
+                <h3 style="color:#fff;font-size:1.2rem;margin-bottom:10px;font-family:'Inter',sans-serif;">OBTENIR LE CODE ICI</h3>
+                <p style="color:#888;font-size:0.9rem;margin-bottom:15px;">Accès à tous les niveaux et devenir expert du Dropshipping</p>
+                <button onclick="window.location.href='paiement.html'" style="background:linear-gradient(135deg,#00ffff,#00ccff);color:#000;border:none;padding:15px 40px;font-size:1rem;font-weight:bold;border-radius:30px;cursor:pointer;box-shadow:0 0 20px rgba(0,255,255,0.5);margin-bottom:15px;">
+                    ACHETER MAINTENANT €79 (51 824 F CFA)
+                </button>
+                <div style="font-size:0.75rem;color:#666;">
+                    <span style="margin-right:10px;">Moyens de paiement :</span>
+                    <img src="visa-MASTERcard.jpg" style="height:20px;margin:0 2px;vertical-align:middle;">
+                    <img src="wave.png" style="height:20px;margin:0 2px;vertical-align:middle;">
+                    <img src="orange monney.png" style="height:20px;margin:0 2px;vertical-align:middle;">
+                    <img src="Mtn monnai.png" style="height:20px;margin:0 2px;vertical-align:middle;">
+                    <img src="MOOV MONNAIE.png" style="height:20px;margin:0 2px;vertical-align:middle;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="text-align:center;padding:20px;color:#666;font-size:0.8rem;margin-top:auto;">
+        <p>Développé par KK Loïc Emmanuel</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="codes-valid.js"></script>
+    <script src="auth-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof AOS !== 'undefined') {
+                AOS.init({ duration: 800, offset: 100 });
+            }
+
+            var accessBtn = document.getElementById('access-btn');
+            var accessCode = document.getElementById('access-code');
+            var userName = document.getElementById('user-name');
+
+            function submitLogin() {
+                tryLogin(userName.value, accessCode.value);
+            }
+
+            accessBtn.addEventListener('click', submitLogin);
+            accessCode.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitLogin();
+                }
+            });
+            userName.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    accessCode.focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

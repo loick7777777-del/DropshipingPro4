@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DROPSHIPPING PRO - Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #000; color: #fff; padding: 20px; }
+        .nav { background: #333; padding: 10px; margin-bottom: 20px; }
+        .levels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .level-card { background: #222; padding: 20px; border-radius: 10px; border: 1px solid #00ffff; }
+        .level-number { font-size: 24px; color: #00ffff; }
+        .level-title { font-size: 18px; margin: 10px 0; }
+        .level-btn { background: #00ffff; color: #000; border: none; padding: 10px; margin: 5px; cursor: pointer; border-radius: 5px; }
+        .level-btn:disabled { background: #666; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div>DROPSHIPPING PRO - Niveau 0/10 — 0%</div>
+        <button onclick="logout()">Déconnexion</button>
+    </nav>
+
+    <h1>Tableau de Bord</h1>
+    <div class="levels-grid" id="levels-grid">
+        <!-- Les niveaux seront générés par JavaScript -->
+    </div>
+
+    <script src="config.js"></script>
+    <script src="codes-valid.js"></script>
+    <script src="auth-core.js"></script>
+
+    <script>
+        console.log('Dashboard chargé');
+
+        // Vérifier la session
+        const session = localStorage.getItem('ds_session');
+        if (session !== 'true') {
+            console.log('Pas de session, redirection vers login');
+            window.location.href = 'login-final.html';
+        }
+
+        // Données des niveaux
+        const levels = {
+            1: { title: "Introduction au Dropshipping" },
+            2: { title: "Choisir sa Niche" },
+            3: { title: "Trouver des Fournisseurs Fiables" },
+            4: { title: "Créer sa Boutique en Ligne" },
+            5: { title: "Marketing et Acquisition Clients" },
+            6: { title: "Gestion des Commandes et Service Client" },
+            7: { title: "Analyser ses Performances" },
+            8: { title: "Aspects Légaux et Fiscaux" },
+            9: { title: "Scaler et Automatiser son Business" },
+            10: { title: "Stratégie Avancée et Vision Long Terme" }
+        };
+
+        // Générer les cartes de niveau
+        function renderDashboard() {
+            const grid = document.getElementById('levels-grid');
+            const unlocked = JSON.parse(localStorage.getItem('ds_levels_unlocked') || '[1]');
+            const completed = JSON.parse(localStorage.getItem('ds_levels_completed') || '[]');
+            const read = JSON.parse(localStorage.getItem('ds_courses_read') || '[]');
+
+            for (let i = 1; i <= 10; i++) {
+                const card = document.createElement('div');
+                card.className = 'level-card';
+
+                let buttons = '';
+                if (unlocked.includes(i)) {
+                    buttons = `
+                        <button class="level-btn" onclick="goToCourse(${i})">📝 Cours</button>
+                        <button class="level-btn" onclick="goToQuiz(${i})" ${read.includes(i) ? '' : 'disabled'}>✅ Quiz</button>
+                    `;
+                } else {
+                    buttons = '<div style="color: #666;">🔒 Niveau verrouillé</div>';
+                }
+
+                card.innerHTML = `
+                    <div class="level-number">${i}</div>
+                    <div class="level-title">${levels[i].title}</div>
+                    ${buttons}
+                `;
+
+                grid.appendChild(card);
+            }
+        }
+
+        function goToCourse(levelId) {
+            window.location.href = `level.html?level=${levelId}&view=course`;
+        }
+
+        function goToQuiz(levelId) {
+            window.location.href = `level.html?level=${levelId}&view=quiz`;
+        }
+
+        function logout() {
+            Promise.resolve(releaseActivationOnLogout()).finally(function () {
+                window.location.href = 'login-final.html';
+            });
+        }
+
+        // Initialiser
+        window.onload = function() {
+            console.log('Dashboard initialisé');
+            renderDashboard();
+        };
+    </script>
+</body>
+</html>

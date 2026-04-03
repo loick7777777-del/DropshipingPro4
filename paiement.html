@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement - Dropshipping Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #050510;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .payment-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .payment-header h1 {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .payment-header p {
+            color: #888;
+            font-size: 1rem;
+        }
+        .price-tag {
+            color: #00ffff;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .price-tag span {
+            font-size: 1.2rem;
+            color: #888;
+        }
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+        .payment-card {
+            background: rgba(10, 20, 40, 0.9);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .payment-card:hover {
+            border-color: #00ffff;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+        .payment-card.unavailable {
+            opacity: 0.4;
+            border-color: rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+        .payment-card.unavailable::after {
+            content: 'INDISPONIBLE';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            background: #ff4444;
+            color: #fff;
+            padding: 10px 30px;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 1.2rem;
+        }
+        .payment-card {
+            position: relative;
+        }
+        .payment-logo {
+            height: 50px;
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+        .payment-card h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .payment-number {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: #00ffff;
+            letter-spacing: 2px;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-whatsapp:hover {
+            background: #20BD5A;
+            transform: scale(1.05);
+        }
+        .btn-upload {
+            background: linear-gradient(135deg, #00ffff, #00ccff);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .btn-upload:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        .payment-card.unavailable img {
+            filter: grayscale(100%);
+        }
+        .back-link {
+            color: #00ffff;
+            text-decoration: none;
+            margin-top: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-header">
+        <h1>CHOIX DU MOYEN DE PAIEMENT</h1>
+        <p>Sélectionnez votre méthode de paiement préférée</p>
+        <div class="price-tag">€79 <span>(51 824 F CFA)</span></div>
+    </div>
+
+    <div class="payment-methods-grid">
+        <!-- Wave -->
+        <div class="payment-card">
+            <img src="wave.png" alt="Wave" class="payment-logo">
+            <h3>WAVE</h3>
+            <p style="color:#888;font-size:0.9rem;margin-bottom:15px;">Effectuez votre dépôt</p>
+            <div class="payment-number">+225 07 47 32 75 97</div>
+            <a href="https://wa.me/2250747327597?text=J'ai%20pay%C3%A9%20je%20veux%20le%20code" class="btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Envoyer la capture
+            </a>
+        </div>
+
+        <!-- Orange Money -->
+        <div class="payment-card">
+            <img src="orange monney.png" alt="Orange Money" class="payment-logo">
+            <h3>ORANGE MONEY</h3>
+            <p style="color:#888;font-size:0.9rem;margin-bottom:15px;">Effectuez votre dépôt</p>
+            <div class="payment-number">+225 07 47 32 75 97</div>
+            <a href="https://wa.me/2250747327597?text=J'ai%20pay%C3%A9%20je%20veux%20le%20code" class="btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Envoyer la capture
+            </a>
+        </div>
+
+        <!-- MTN Mobile Money -->
+        <div class="payment-card unavailable">
+            <img src="Mtn monnai.png" alt="MTN" class="payment-logo">
+            <h3>MTN MOBILE MONEY</h3>
+            <p style="color:#888;font-size:0.9rem;">Bientôt disponible</p>
+        </div>
+
+        <!-- Mastercard -->
+        <div class="payment-card unavailable">
+            <img src="visa-MASTERcard.jpg" alt="Mastercard" class="payment-logo">
+            <h3>MASTERCARD</h3>
+            <p style="color:#888;font-size:0.9rem;">Bientôt disponible</p>
+        </div>
+
+        <!-- Visa -->
+        <div class="payment-card unavailable">
+            <img src="visa-MASTERcard.jpg" alt="Visa" class="payment-logo">
+            <h3>VISA</h3>
+            <p style="color:#888;font-size:0.9rem;">Bientôt disponible</p>
+        </div>
+    </div>
+
+    <a href="login.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Retour à la connexion
+    </a>
+
+    <footer style="text-align:center;padding:20px;color:#666;font-size:0.8rem;margin-top:40px;">
+        <p>Développé par KK Loïc Emmanuel</p>
+    </footer>
+</body>
+</html>

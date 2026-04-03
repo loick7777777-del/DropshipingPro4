@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Connexion</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 400px; margin: 0 auto; }
+        input, button { display: block; width: 100%; margin: 10px 0; padding: 10px; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Test Connexion</h1>
+        <input type="password" id="access-code" placeholder="Code d'accès" maxlength="4">
+        <button id="access-btn">Accéder</button>
+        <div id="error-msg" class="error" style="display: none;">Code incorrect</div>
+        <div id="debug"></div>
+    </div>
+
+    <script>
+        console.log('Script chargé');
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM chargé');
+
+            const accessBtn = document.getElementById('access-btn');
+            const accessCode = document.getElementById('access-code');
+            const errorMsg = document.getElementById('error-msg');
+            const debug = document.getElementById('debug');
+
+            debug.innerHTML = 'Éléments trouvés: ' + (!!accessBtn) + ', ' + (!!accessCode) + ', ' + (!!errorMsg);
+
+            if (accessBtn) {
+                accessBtn.addEventListener('click', function() {
+                    const code = accessCode.value;
+                    debug.innerHTML += '<br>Clic détecté, code: ' + code;
+
+                    if (code === '9911') {
+                        debug.innerHTML += '<br>Code correct !';
+                        localStorage.setItem('ds_session', 'true');
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        debug.innerHTML += '<br>Code incorrect';
+                        errorMsg.style.display = 'block';
+                        setTimeout(() => {
+                            errorMsg.style.display = 'none';
+                        }, 3000);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\Dell\Desktop\formation vente enligne\test-login.html

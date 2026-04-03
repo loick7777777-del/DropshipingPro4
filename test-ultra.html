@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Ultra Simple</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #000; color: #fff; padding: 20px; text-align: center; }
+        input, button { padding: 10px; margin: 10px; font-size: 16px; }
+        button { background: #00ffff; border: none; cursor: pointer; }
+        #result { margin: 20px; padding: 10px; background: #333; }
+    </style>
+</head>
+<body>
+    <h1>Test Ultra Simple</h1>
+    <input type="password" id="code" placeholder="Code d'accès" maxlength="4">
+    <button onclick="testCode()">Tester</button>
+    <div id="result"></div>
+
+    <script>
+        function testCode() {
+            const code = document.getElementById('code').value;
+            const result = document.getElementById('result');
+
+            result.innerHTML = 'Code saisi: ' + code + '<br>';
+
+            if (code === '9911') {
+                result.innerHTML += '✅ Code correct!<br>';
+                try {
+                    localStorage.setItem('test_session', 'true');
+                    result.innerHTML += '✅ localStorage fonctionne<br>';
+                    result.innerHTML += '🔄 Redirection dans 2 secondes...';
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                } catch(e) {
+                    result.innerHTML += '❌ Erreur localStorage: ' + e.message;
+                }
+            } else {
+                result.innerHTML += '❌ Code incorrect';
+            }
+        }
+
+        // Test automatique au chargement
+        window.onload = function() {
+            document.getElementById('result').innerHTML = 'Page chargée - JavaScript fonctionne';
+        };
+    </script>
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\Dell\Desktop\formation vente enligne\test-ultra.html
